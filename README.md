@@ -17,7 +17,6 @@ Replace it through the admin dashboard once real content is available.
 - Tailwind CSS
 - React Router
 - Supabase (Postgres, Auth, Row Level Security)
-- Hosting: Netlify (static frontend)
 
 ## Project structure
 
