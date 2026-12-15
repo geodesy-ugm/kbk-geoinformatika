@@ -122,13 +122,6 @@ changing them.
 | `community_services`                                                 | Community service activities                                             |
 | `intellectual_property_researchers`, `community_service_researchers` | Links people to those outputs                                            |
 
-If it has not already been applied, run [`supabase/migrations/20261005_ontology_epistemology_outputs.sql`](supabase/migrations/20261005_ontology_epistemology_outputs.sql) in the Supabase SQL Editor before deploying. It keeps existing `research_areas` records and IDs, adds Epistemology as an optional child classification, and expects the existing `public.is_admin()` function. Then apply [`supabase/migrations/20261006_indexes_and_inquiry_limits.sql`](supabase/migrations/20261006_indexes_and_inquiry_limits.sql), which adds taxonomy and researcher-link indexes plus length limits for new inquiry submissions. Back up production data before applying migrations. Codex has not run the 20261006 migration. Deploy the frontend after the SQL succeeds; deploying it first will make taxonomy queries fail.
-
-Security model (Row Level Security):
-
-- Content tables: anyone can read, only the admin can write.
-- `inquiries`: anyone can submit, only the admin can read or delete.
-- The admin is identified by the email in the `is_admin()` SQL function.
 
 ### Things to watch
 
